@@ -127,3 +127,64 @@ AutoCheck-.Net/
 │
 ├── .gitignore
 └── README.md
+
+## Testes Realizados
+
+O sistema foi testado com diferentes tipos de veículos e cenários de vistoria.
+
+### 🚗 BYD Dolphin
+
+- Tipo: Carro
+- Marca: BYD
+- Modelo: Dolphin
+- Ano: 2024
+- Quilometragem: 18.500 km
+- Portas: 5
+- Pontuação: 55/60
+- Percentual: 91,7%
+- Resultado: Aprovado com Excelência
+- Observação: Estepe e Macaco requer revisão preventiva.
+
+### 🏍️ Suzuki Hayabusa
+
+- Tipo: Moto
+- Marca: Suzuki
+- Modelo: Hayabusa
+- Ano: 2025
+- Quilometragem: 2.000 km
+- Cilindradas: 1.340
+- Pontuação: 60/60
+- Percentual: 100%
+- Resultado: Aprovado com Excelência
+- Observação: Nenhuma pendência identificada.
+
+### 🚛 Scania R 450
+
+- Tipo: Caminhão
+- Marca: Scania
+- Modelo: R 450
+- Ano: 2023
+- Quilometragem: 150.000 km
+- Eixos: 6
+- Capacidade de carga: 30 toneladas
+- Pontuação: 35/60
+- Percentual: 58,3%
+- Resultado: Reprovado na Vistoria
+- Observações:
+  - Tacógrafo: reparo obrigatório.
+  - Trava e Lona da Caçamba: reparo obrigatório.
+  - Sistema de Freios a Ar: revisão preventiva.
+
+### Resultado dos testes
+
+Os testes demonstraram o funcionamento do sistema para:
+
+- Carros
+- Motos
+- Caminhões
+- Diferentes atributos específicos de cada veículo
+- Cálculo de pontuação
+- Cálculo percentual
+- Classificação da vistoria
+- Identificação de itens de atenção
+- Identificação de itens críticos
