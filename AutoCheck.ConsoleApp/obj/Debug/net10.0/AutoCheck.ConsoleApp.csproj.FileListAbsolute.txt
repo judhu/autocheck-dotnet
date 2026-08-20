@@ -1,0 +1,14 @@
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\bin\Debug\net10.0\AutoCheck.ConsoleApp.exe
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\bin\Debug\net10.0\AutoCheck.ConsoleApp.deps.json
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\bin\Debug\net10.0\AutoCheck.ConsoleApp.runtimeconfig.json
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\bin\Debug\net10.0\AutoCheck.ConsoleApp.dll
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\bin\Debug\net10.0\AutoCheck.ConsoleApp.pdb
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\obj\Debug\net10.0\AutoCheck.ConsoleApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\obj\Debug\net10.0\AutoCheck.ConsoleApp.AssemblyInfoInputs.cache
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\obj\Debug\net10.0\AutoCheck.ConsoleApp.AssemblyInfo.cs
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\obj\Debug\net10.0\AutoCheck.ConsoleApp.csproj.CoreCompileInputs.cache
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\obj\Debug\net10.0\AutoCheck.ConsoleApp.dll
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\obj\Debug\net10.0\refint\AutoCheck.ConsoleApp.dll
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\obj\Debug\net10.0\AutoCheck.ConsoleApp.pdb
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\obj\Debug\net10.0\AutoCheck.ConsoleApp.genruntimeconfig.cache
+C:\Users\dhuly\Documents\AutoCheck-.Net\AutoCheck.ConsoleApp\obj\Debug\net10.0\ref\AutoCheck.ConsoleApp.dll
