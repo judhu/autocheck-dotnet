@@ -166,6 +166,71 @@ else if (veiculo is Caminhao caminhao)
         }
 
         Console.WriteLine();
-        Console.WriteLine("===================================================================");
+        Console.WriteLine();
+Console.WriteLine("> RELATÓRIO DE MANUTENÇÃO E RECOMENDAÇÕES DA OFICINA:");
+
+bool encontrouRuim = false;
+bool encontrouRegular = false;
+
+// Itens críticos
+foreach (ItemVistoria item in veiculo.VistoriaRealizada)
+{
+    if (item.Status == "Ruim")
+    {
+        encontrouRuim = true;
+    }
+}
+
+if (encontrouRuim)
+{
+    Console.WriteLine();
+    Console.WriteLine("  🔴 ITENS CRÍTICOS / REPROVADOS (AÇÃO IMEDIATA):");
+
+    foreach (ItemVistoria item in veiculo.VistoriaRealizada)
+    {
+        if (item.Status == "Ruim")
+        {
+            Console.WriteLine(
+                $"     - {item.Nome}: realizar troca ou reparo obrigatório."
+            );
+        }
+    }
+}
+
+// Itens regulares
+foreach (ItemVistoria item in veiculo.VistoriaRealizada)
+{
+    if (item.Status == "Regular")
+    {
+        encontrouRegular = true;
+    }
+}
+
+if (encontrouRegular)
+{
+    Console.WriteLine();
+    Console.WriteLine("  🟡 ITENS DE ATENÇÃO (REVISÃO PREVENTIVA):");
+
+    foreach (ItemVistoria item in veiculo.VistoriaRealizada)
+    {
+        if (item.Status == "Regular")
+        {
+            Console.WriteLine(
+                $"     - {item.Nome}: realizar revisão preventiva."
+            );
+        }
+    }
+}
+
+if (!encontrouRuim && !encontrouRegular)
+{
+    Console.WriteLine();
+    Console.WriteLine(
+        "  🟢 Nenhuma pendência mecânica identificada. Veículo liberado para operação!"
+    );
+}
+
+Console.WriteLine();
+Console.WriteLine("===================================================================");
     }
 }
