@@ -1,0 +1,12 @@
+# Arquivos gerados pelo .NET
+**/bin/
+**/obj/
+
+# Visual Studio Code
+.vscode/
+
+# Arquivos temporários
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
