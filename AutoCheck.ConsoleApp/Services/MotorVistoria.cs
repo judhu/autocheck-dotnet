@@ -49,7 +49,7 @@ public class MotorVistoria
     {
         if (percentual >= 90)
         {
-            return "Aprovado com Excelência";
+            return "Aprovado com Excelencia";
         }
         else if (percentual >= 60)
         {
@@ -74,34 +74,35 @@ public class MotorVistoria
         Console.WriteLine("===================================================================");
 
         Console.WriteLine();
-Console.WriteLine("> DADOS DO VEÍCULO:");
+        Console.WriteLine("> DADOS DO VEICULO:");
 
-if (veiculo is Carro carro)
-{
-    Console.WriteLine("  - Tipo: Carro");
-    Console.WriteLine($"  - Marca: {veiculo.Marca}");
-    Console.WriteLine($"  - Modelo: {veiculo.Modelo}");
-    Console.WriteLine($"  - Ano: {veiculo.Ano} | Quilometragem: {veiculo.Quilometragem:N0} km");
-    Console.WriteLine($"  - Atributo Específico: {carro.QuantidadePortas} Portas");
-}
-else if (veiculo is Moto moto)
-{
-    Console.WriteLine("  - Tipo: Moto");
-    Console.WriteLine($"  - Marca: {veiculo.Marca}");
-    Console.WriteLine($"  - Modelo: {veiculo.Modelo}");
-    Console.WriteLine($"  - Ano: {veiculo.Ano} | Quilometragem: {veiculo.Quilometragem:N0} km");
-    Console.WriteLine($"  - Atributo Específico: {moto.Cilindradas} Cilindradas");
-}
-else if (veiculo is Caminhao caminhao)
-{
-    Console.WriteLine("  - Tipo: Caminhão");
-    Console.WriteLine($"  - Marca: {veiculo.Marca}");
-    Console.WriteLine($"  - Modelo: {veiculo.Modelo}");
-    Console.WriteLine($"  - Ano: {veiculo.Ano} | Quilometragem: {veiculo.Quilometragem:N0} km");
-    Console.WriteLine($"  - Atributo Específico: {caminhao.QuantidadeEixos} Eixos | Cap. Carga: {caminhao.CapacidadeCargaToneladas:F1} Toneladas");
-}
+        if (veiculo is Carro carro)
+        {
+            Console.WriteLine("  - Tipo: Carro");
+            Console.WriteLine($"  - Marca: {veiculo.Marca}");
+            Console.WriteLine($"  - Modelo: {veiculo.Modelo}");
+            Console.WriteLine($"  - Ano: {veiculo.Ano} | Quilometragem: {veiculo.Quilometragem:N0} km");
+            Console.WriteLine($"  - Atributo Especifico: {carro.QuantidadePortas} Portas");
+        }
+        else if (veiculo is Moto moto)
+        {
+            Console.WriteLine("  - Tipo: Moto");
+            Console.WriteLine($"  - Marca: {veiculo.Marca}");
+            Console.WriteLine($"  - Modelo: {veiculo.Modelo}");
+            Console.WriteLine($"  - Ano: {veiculo.Ano} | Quilometragem: {veiculo.Quilometragem:N0} km");
+            Console.WriteLine($"  - Atributo Especifico: {moto.Cilindradas} Cilindradas");
+        }
+        else if (veiculo is Caminhao caminhao)
+        {
+            Console.WriteLine("  - Tipo: Caminhao");
+            Console.WriteLine($"  - Marca: {veiculo.Marca}");
+            Console.WriteLine($"  - Modelo: {veiculo.Modelo}");
+            Console.WriteLine($"  - Ano: {veiculo.Ano} | Quilometragem: {veiculo.Quilometragem:N0} km");
+            Console.WriteLine($"  - Atributo Especifico: {caminhao.QuantidadeEixos} Eixos | Cap. Carga: {caminhao.CapacidadeCargaToneladas:F1} Toneladas");
+        }
+
         Console.WriteLine();
-        Console.WriteLine($"> AVALIAÇÃO DOS ITENS ({veiculo.VistoriaRealizada.Count} ITENS):");
+        Console.WriteLine($"> AVALIACAO DOS ITENS ({veiculo.VistoriaRealizada.Count} ITENS):");
 
         foreach (ItemVistoria item in veiculo.VistoriaRealizada)
         {
@@ -111,15 +112,15 @@ else if (veiculo is Caminhao caminhao)
 
             if (item.Status == "Bom")
             {
-                simbolo = "[OK]";
+                simbolo = "🟢";
             }
             else if (item.Status == "Regular")
             {
-                simbolo = "[!]";
+                simbolo = "🟡";
             }
             else
             {
-                simbolo = "[X]";
+                simbolo = "🔴";
             }
 
             Console.WriteLine(
@@ -128,109 +129,75 @@ else if (veiculo is Caminhao caminhao)
         }
 
         Console.WriteLine();
-        Console.WriteLine("> RESUMO DA PONTUAÇÃO:");
-        Console.WriteLine($"  - Pontuação Atingida: {pontuacao} de {pontuacaoMaxima} pontos");
-        Console.WriteLine($"  - Percentual de Aprovação: {percentual:F1}%");
-        Console.WriteLine($"  - Classificação Final: [ {classificacao.ToUpper()} ]");
+        Console.WriteLine("> RESUMO DA PONTUACAO:");
+        Console.WriteLine($"  - Pontuacao Atingida: {pontuacao} de {pontuacaoMaxima} pontos");
+        Console.WriteLine($"  - Percentual de Aprovacao: {percentual:F1}%");
+        Console.WriteLine($"  - Classificacao Final: [ {classificacao.ToUpper()} ]");
 
         Console.WriteLine();
-        Console.WriteLine("> RELATÓRIO DE MANUTENÇÃO E RECOMENDAÇÕES:");
+        Console.WriteLine("> RELATORIO DE MANUTENCAO E RECOMENDACOES:");
 
-        bool encontrouPendencia = false;
+        bool encontrouRuim = false;
+        bool encontrouRegular = false;
 
         foreach (ItemVistoria item in veiculo.VistoriaRealizada)
         {
             if (item.Status == "Ruim")
             {
-                encontrouPendencia = true;
-                Console.WriteLine(
-                    $"  [CRÍTICO] {item.Nome}: realizar troca ou reparo obrigatório."
-                );
+                encontrouRuim = true;
             }
-        }
 
-        foreach (ItemVistoria item in veiculo.VistoriaRealizada)
-        {
             if (item.Status == "Regular")
             {
-                encontrouPendencia = true;
-                Console.WriteLine(
-                    $"  [ATENÇÃO] {item.Nome}: realizar revisão preventiva."
-                );
+                encontrouRegular = true;
             }
         }
 
-        if (!encontrouPendencia)
+        if (encontrouRuim)
         {
-            Console.WriteLine("  [OK] Nenhuma pendência identificada.");
+            Console.WriteLine();
+            Console.WriteLine("  🔴 ITENS CRITICOS / REPROVADOS (ACAO IMEDIATA):");
+
+            foreach (ItemVistoria item in veiculo.VistoriaRealizada)
+            {
+                if (item.Status == "Ruim")
+                {
+                    Console.WriteLine(
+                        $"     - {item.Nome}: realizar troca ou reparo obrigatorio."
+                    );
+                }
+            }
+        }
+
+        if (encontrouRegular)
+        {
+            Console.WriteLine();
+            Console.WriteLine("  🟡 ITENS DE ATENCAO (REVISAO PREVENTIVA):");
+
+            foreach (ItemVistoria item in veiculo.VistoriaRealizada)
+            {
+                if (item.Status == "Regular")
+                {
+                    Console.WriteLine(
+                        $"     - {item.Nome}: realizar revisao preventiva."
+                    );
+                }
+            }
+        }
+
+        if (!encontrouRuim && !encontrouRegular)
+        {
+            Console.WriteLine();
+            Console.WriteLine(
+                "  🟢 Nenhuma pendencia mecanica identificada."
+            );
+
+            Console.WriteLine(
+                "  🟢 Veiculo liberado para operacao!"
+            );
         }
 
         Console.WriteLine();
-        Console.WriteLine();
-Console.WriteLine("> RELATÓRIO DE MANUTENÇÃO E RECOMENDAÇÕES DA OFICINA:");
-
-bool encontrouRuim = false;
-bool encontrouRegular = false;
-
-// Itens críticos
-foreach (ItemVistoria item in veiculo.VistoriaRealizada)
-{
-    if (item.Status == "Ruim")
-    {
-        encontrouRuim = true;
-    }
-}
-
-if (encontrouRuim)
-{
-    Console.WriteLine();
-    Console.WriteLine("  🔴 ITENS CRÍTICOS / REPROVADOS (AÇÃO IMEDIATA):");
-
-    foreach (ItemVistoria item in veiculo.VistoriaRealizada)
-    {
-        if (item.Status == "Ruim")
-        {
-            Console.WriteLine(
-                $"     - {item.Nome}: realizar troca ou reparo obrigatório."
-            );
-        }
-    }
-}
-
-// Itens regulares
-foreach (ItemVistoria item in veiculo.VistoriaRealizada)
-{
-    if (item.Status == "Regular")
-    {
-        encontrouRegular = true;
-    }
-}
-
-if (encontrouRegular)
-{
-    Console.WriteLine();
-    Console.WriteLine("  🟡 ITENS DE ATENÇÃO (REVISÃO PREVENTIVA):");
-
-    foreach (ItemVistoria item in veiculo.VistoriaRealizada)
-    {
-        if (item.Status == "Regular")
-        {
-            Console.WriteLine(
-                $"     - {item.Nome}: realizar revisão preventiva."
-            );
-        }
-    }
-}
-
-if (!encontrouRuim && !encontrouRegular)
-{
-    Console.WriteLine();
-    Console.WriteLine(
-        "  🟢 Nenhuma pendência mecânica identificada. Veículo liberado para operação!"
-    );
-}
-
-Console.WriteLine();
-Console.WriteLine("===================================================================");
+        Console.WriteLine("===================================================================");
     }
 }

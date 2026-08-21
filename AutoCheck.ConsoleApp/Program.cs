@@ -63,24 +63,63 @@ static void RealizarVistoria(List<Veiculo> vistorias)
     Console.Write("Digite uma opção: ");
     string? tipo = Console.ReadLine();
 
-    Console.Write("Marca: ");
-    string marca = Console.ReadLine() ?? "";
+    List<string> marcas = new List<string>
+{
+    "BYD",
+    "Suzuki",
+    "Scania",
+    "Porsche"
+};
+
+Console.Write("Marca: ");
+string marca = Console.ReadLine() ?? "";
+
+while (!marcas.Contains(marca))
+{
+    Console.WriteLine("Marca nao cadastrada.");
+    Console.WriteLine();
+    Console.WriteLine("Marcas disponiveis:");
+
+    foreach (string marcaDisponivel in marcas)
+    {
+        Console.WriteLine($"- {marcaDisponivel}");
+    }
+
+    Console.WriteLine();
+    Console.Write("Digite novamente: ");
+    marca = Console.ReadLine() ?? "";
+}
 
     Console.Write("Modelo: ");
     string modelo = Console.ReadLine() ?? "";
 
     Console.Write("Ano: ");
-    int ano = int.Parse(Console.ReadLine() ?? "0");
+int ano;
 
-    Console.Write("Quilometragem: ");
-    double quilometragem = double.Parse(Console.ReadLine() ?? "0");
+while (!int.TryParse(Console.ReadLine(), out ano))
+{
+    Console.Write("Ano invalido. Digite novamente: ");
+}
+
+Console.Write("Quilometragem: ");
+double quilometragem;
+
+while (!double.TryParse(Console.ReadLine(), out quilometragem))
+{
+    Console.Write("Quilometragem invalida. Digite novamente: ");
+}
 
     Veiculo? veiculo = null;
 
     if (tipo == "1")
     {
         Console.Write("Quantidade de portas: ");
-        int portas = int.Parse(Console.ReadLine() ?? "0");
+int portas;
+
+while (!int.TryParse(Console.ReadLine(), out portas))
+{
+    Console.Write("Quantidade de portas invalida. Digite novamente: ");
+}
 
         veiculo = new Carro(
             marca,
@@ -146,7 +185,7 @@ static void RealizarVistoria(List<Veiculo> vistorias)
             Console.WriteLine($"Item: {item}");
             Console.Write("Status (Bom/Regular/Ruim): ");
 
-            status = Console.ReadLine() ?? "";
+            status = Console.ReadLine()?.Trim() ?? "";
 
             if (status != "Bom" &&
                 status != "Regular" &&
