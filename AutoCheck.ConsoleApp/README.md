@@ -188,3 +188,7 @@ Os testes demonstraram o funcionamento do sistema para:
 - Classificação da vistoria
 - Identificação de itens de atenção
 - Identificação de itens críticos
+
+## 🎥 Vídeo de Apresentação
+
+[Assistir à apresentação do AutoCheck .NET](https://drive.google.com/drive/folders/1bD-q-NXfhE5loX5M_q5rgTJXKvq2M6lb?usp=sharing)
