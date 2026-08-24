@@ -191,4 +191,4 @@ Os testes demonstraram o funcionamento do sistema para:
 
 ## 🎥 Vídeo de Apresentação
 
-[Assistir à apresentação do AutoCheck .NET](https://drive.google.com/drive/folders/1bD-q-NXfhE5loX5M_q5rgTJXKvq2M6lb?usp=sharing)
+[Assistir à apresentação do AutoCheck .NET](https://drive.google.com/drive/folders/1bD-q-NXfhE5loX5M_q5rgTJXKvq2M6lb)
